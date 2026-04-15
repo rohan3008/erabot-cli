@@ -1,0 +1,41 @@
+[project]
+name = "erabot"
+version = "0.1.0"
+description = "Open-source LLM cost scanner. Find token waste in any codebase."
+license = { text = "MIT" }
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{ name = "Rohan Shah", email = "rohanshah90@gmail.com" }]
+dependencies = [
+    "erabot-scanner>=0.1.0",
+    "typer>=0.24.1",
+    "rich>=13.7.0",
+    "httpx>=0.28.1",
+]
+keywords = ["llm", "openai", "anthropic", "cost", "cli", "static-analysis"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+]
+
+[project.scripts]
+erabot = "erabot.main:app"
+
+[project.urls]
+Source = "https://github.com/rohan3008/erabot-cli"
+Homepage = "https://erabot.ai"
+Issues = "https://github.com/rohan3008/erabot-cli/issues"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/erabot"]
