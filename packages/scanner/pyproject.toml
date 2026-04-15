@@ -1,0 +1,36 @@
+[project]
+name = "erabot-scanner"
+version = "0.1.0"
+description = "Tree-sitter based LLM SDK call detector. Used by the erabot CLI; usable standalone."
+license = { text = "MIT" }
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{ name = "Rohan Shah", email = "rohanshah90@gmail.com" }]
+dependencies = [
+    "tree-sitter>=0.25.2",
+    "tree-sitter-language-pack>=1.3.1",
+]
+keywords = ["llm", "openai", "anthropic", "cost", "tree-sitter", "static-analysis"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Software Development :: Libraries",
+]
+
+[project.urls]
+Source = "https://github.com/rohan3008/erabot-cli"
+Homepage = "https://erabot.ai"
+Issues = "https://github.com/rohan3008/erabot-cli/issues"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/erabot_scanner"]
