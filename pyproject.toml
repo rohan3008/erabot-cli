@@ -3,4 +3,3 @@ members = ["packages/*"]
 
 [tool.pytest.ini_options]
 testpaths = ["packages/scanner/tests", "packages/cli/tests"]
-asyncio_mode = "auto"
