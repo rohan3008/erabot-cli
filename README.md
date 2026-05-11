@@ -67,11 +67,12 @@ pip install erabot-scanner
 ### `erabot scan`
 
 Local-only, no network. Prints a table by default; pass `--format json` for
-machine-readable output:
+machine-readable output or `--format sarif` for GitHub Code Scanning:
 
 ```bash
 erabot scan ./src
 erabot scan ./app.py --format json | jq
+erabot scan ./app.py --format sarif > results.sarif
 ```
 
 ### `erabot audit`
