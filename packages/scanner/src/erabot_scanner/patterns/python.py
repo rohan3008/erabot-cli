@@ -26,6 +26,9 @@ on comments, strings, and non-LLM function calls.
 #    - model.generate_content(...)
 #    - chain.invoke(...)
 #    - query_engine.query(...)
+#
+# Predicates use #any-of? (faster, no regex backtracking) rather than #match? on
+# anchored alternations.
 
 PYTHON_PATTERNS = """
 ; --- SDK Module Pattern ---
@@ -35,7 +38,10 @@ PYTHON_PATTERNS = """
     object: (attribute
       object: (identifier) @sdk_module)
     attribute: (identifier) @method_name)
-  (#match? @sdk_module "^(anthropic|openai|genai|google|cohere|mistralai|mistral|groq|together|bedrock|langchain|llama_index|llamaindex)$")
+  (#any-of? @sdk_module
+    "anthropic" "openai" "genai" "google" "cohere"
+    "mistralai" "mistral" "groq" "together" "bedrock"
+    "langchain" "llama_index" "llamaindex")
 ) @llm_call
 
 ; --- Chain Pattern ---
@@ -45,8 +51,11 @@ PYTHON_PATTERNS = """
     object: (attribute
       attribute: (identifier) @chain_part)
     attribute: (identifier) @method_name)
-  (#match? @chain_part "^(completions|messages|chat|embeddings|models|images|audio|files|fine_tuning|batches|moderations)$")
-  (#match? @method_name "^(create|acreate|list|retrieve|delete|generate|cancel)$")
+  (#any-of? @chain_part
+    "completions" "messages" "chat" "embeddings" "models"
+    "images" "audio" "files" "fine_tuning" "batches" "moderations")
+  (#any-of? @method_name
+    "create" "acreate" "list" "retrieve" "delete" "generate" "cancel")
 ) @llm_call
 
 ; --- Method Pattern ---
@@ -54,6 +63,13 @@ PYTHON_PATTERNS = """
 (call
   function: (attribute
     attribute: (identifier) @method_name)
-  (#match? @method_name "^(generate_content|generate_content_async|invoke|ainvoke|complete|acomplete|completion|acompletion|query|aquery|invoke_model|invoke_model_with_response_stream|chat_stream)$")
+  (#any-of? @method_name
+    "generate_content" "generate_content_async"
+    "invoke" "ainvoke"
+    "complete" "acomplete"
+    "completion" "acompletion"
+    "query" "aquery"
+    "invoke_model" "invoke_model_with_response_stream"
+    "chat_stream")
 ) @llm_call
 """

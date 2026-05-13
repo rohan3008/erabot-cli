@@ -6,6 +6,9 @@ TypeScript uses different AST node types than Python:
   - member_expression (not attribute)
   - property_identifier (not identifier for attribute names)
   - arguments (not argument_list)
+
+Predicates use #any-of? (faster, no regex backtracking) rather than #match?
+on anchored alternations.
 """
 
 TYPESCRIPT_PATTERNS = """
@@ -17,7 +20,9 @@ TYPESCRIPT_PATTERNS = """
       object: (identifier) @sdk_module
       property: (property_identifier) @sdk_namespace)
     property: (property_identifier) @method_name)
-  (#match? @sdk_module "^(anthropic|openai|genai|cohere|google|mistral|groq|together|bedrock)$")
+  (#any-of? @sdk_module
+    "anthropic" "openai" "genai" "cohere" "google"
+    "mistral" "groq" "together" "bedrock")
 ) @llm_call
 
 ; --- Chain Pattern ---
@@ -27,8 +32,11 @@ TYPESCRIPT_PATTERNS = """
     object: (member_expression
       property: (property_identifier) @chain_part)
     property: (property_identifier) @method_name)
-  (#match? @chain_part "^(completions|messages|chat|embeddings|models|images|audio|files)$")
-  (#match? @method_name "^(create|list|retrieve|delete|generate|cancel)$")
+  (#any-of? @chain_part
+    "completions" "messages" "chat" "embeddings"
+    "models" "images" "audio" "files")
+  (#any-of? @method_name
+    "create" "list" "retrieve" "delete" "generate" "cancel")
 ) @llm_call
 
 ; --- Method Pattern ---
@@ -36,6 +44,10 @@ TYPESCRIPT_PATTERNS = """
 (call_expression
   function: (member_expression
     property: (property_identifier) @method_name)
-  (#match? @method_name "^(generateContent|generateContentStream|invoke|complete|sendMessage|countTokens|embedContent|invokeModel|chatStream)$")
+  (#any-of? @method_name
+    "generateContent" "generateContentStream"
+    "invoke" "complete" "sendMessage"
+    "countTokens" "embedContent"
+    "invokeModel" "chatStream")
 ) @llm_call
 """
